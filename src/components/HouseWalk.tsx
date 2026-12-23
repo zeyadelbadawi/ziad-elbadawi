@@ -24,15 +24,17 @@ const Photo = ({ room, alt }: { room: Room; alt: string }) => (
   />
 );
 
-/** The rooms of the One Place home page, one behind the other. Picking a room walks up to it. */
+/** The rooms of the One Place home page, one behind the other. Picking a room walks up to it; pressing the front one walks on to the next. */
 const HouseWalk = () => {
-  const [at, setAt] = useState(0);
+  /** Keeps counting past the last room, so Cinema leads on to Gate. */
+  const [step, setStep] = useState(0);
   const [left, setLeft] = useState<number | null>(null);
+  const at = step % rooms.length;
 
-  const go = (to: number) => {
-    if (to === at) return;
-    setLeft(to > at ? at : null);
-    setAt(to);
+  const walk = (steps: number) => {
+    if (!steps) return;
+    setLeft(steps > 0 ? at : null);
+    setStep(step + steps);
   };
 
   return (
@@ -40,15 +42,15 @@ const HouseWalk = () => {
       <div className="walk-stage">
         {rooms.map((room, i) => {
           const depth = (i - at + rooms.length) % rooms.length;
-          const passed = i < at;
+          const passed = Math.ceil((step - i) / rooms.length);
           return (
             // The key changes when a room is passed, so it fades in at the back instead of sliding there.
             <div
               key={`${room.id}-${passed}`}
               className="walk-room"
-              data-passed={passed || undefined}
+              data-passed={passed > 0 || undefined}
               style={{ '--k': depth, zIndex: rooms.length - depth } as CSSProperties}
-              onClick={() => go(i)}
+              onClick={() => walk(depth || 1)}
               aria-hidden={i !== at}
             >
               <Photo room={room} alt={room.alt} />
@@ -56,7 +58,7 @@ const HouseWalk = () => {
           );
         })}
         {left !== null && (
-          <div key={`${left}-${at}`} className="walk-room walk-leaving" style={{ '--k': 0, zIndex: 9 } as CSSProperties} aria-hidden="true">
+          <div key={step} className="walk-room walk-leaving" style={{ '--k': 0, zIndex: 9 } as CSSProperties} aria-hidden="true">
             <Photo room={rooms[left]} alt="" />
           </div>
         )}
@@ -65,7 +67,7 @@ const HouseWalk = () => {
       <figcaption>
         <div className="walk-tabs" role="group" aria-label="Rooms in the One Place house">
           {rooms.map((room, i) => (
-            <button key={room.id} type="button" aria-pressed={i === at} onClick={() => go(i)}>
+            <button key={room.id} type="button" aria-pressed={i === at} onClick={() => walk(i - at)}>
               {room.name}
             </button>
           ))}
