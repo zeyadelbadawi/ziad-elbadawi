@@ -1,65 +1,31 @@
-# Shadcn-UI Template Usage Instructions
+# ziad-elbadawi
 
-## technology stack
+Portfolio site: https://ziad-elbadawi.vercel.app
 
-This project is built with:
+Built with Vite, React, TypeScript and Tailwind CSS. Vercel deploys production from the `new-version` branch.
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-All shadcn/ui components have been downloaded under `@/components/ui`.
-
-## File Structure
-
-- `index.html` - HTML entry point
-- `vite.config.ts` - Vite configuration file
-- `tailwind.config.ts` - Tailwind CSS configuration file
-- `package.json` - NPM dependencies and scripts
-- `src/main.tsx` - Project entry point
-- `src/App.tsx` - Router shell (imports pages and sets up routes)
-- `src/pages/Index.tsx` - Main page entry point for `/` by default; replace the placeholder page here unless you explicitly reroute `/` elsewhere
-- `src/index.css` - Existing CSS configuration
-
-## Components
-
-- All shadcn/ui components are pre-downloaded and available at `@/components/ui`
-
-## Styling
-
-- Add global styles to `src/index.css` or create new CSS files as needed
-- Use Tailwind classes for styling components
-
-## Development
-
-- Import components from `@/components/ui` in your React components
-- Customize the UI by modifying the Tailwind configuration
-- Do not stop after editing isolated components or only `src/App.tsx`. The default template homepage lives in `src/pages/Index.tsx`, and leaving `Welcome to Atoms` there means the app is still unfinished.
-- Completion check: either replace `src/pages/Index.tsx` with your real homepage, or update the `/` route in `src/App.tsx` so the live homepage no longer renders the default placeholder page.
-
-## Note
-
-- The `@/` path alias points to the `src/` directory
-- Do NOT modify `index.html` — the title, description, and logo use environment variable placeholders (`%VITE_APP_TITLE%`, etc.) that are configured at deployment time.
-
-# Commands
-
-**Install Dependencies**
+## Commands
 
 ```shell
-pnpm i
-```
-
-**Start Preview**
-
-```shell
+pnpm install
 pnpm run dev
-```
-
-**To build**
-
-```shell
 pnpm run build
+pnpm run lint
 ```
+
+## Where things are
+
+- `src/data/site.ts`: projects, live sites, roles, degrees, skills and contact details. Most content edits happen here.
+- `src/components/`: one file per page section. The plugin demos are in `src/components/demos/`.
+- `src/index.css`: colours, type and component styles.
+- `src/assets/work/`: site screenshots as WebP, 800 and 1600 px wide.
+- `prerender/pages.js`: renders the home page to HTML at build time, with its canonical URL and structured data.
+- `vercel.json`: cache and security headers.
+
+## Blog
+
+Add Markdown files under `seo/content/` and the build publishes them at `/blog/`. With no files there, no blog page is published.
+
+## Settings
+
+The build works without any environment variables. `VITE_SITE_URL`, `VITE_APP_TITLE` and `VITE_APP_DESCRIPTION` override the defaults in `vite.config.ts`. Set `VITE_SITE_URL` when the site moves to another domain.
