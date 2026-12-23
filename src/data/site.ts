@@ -2,10 +2,8 @@ import advan from '@/assets/work/advan-800.webp';
 import advanLong from '@/assets/work/advan-long-800.webp';
 import arabsec800 from '@/assets/work/arabsec-800.webp';
 import distribution800 from '@/assets/work/distribution-800.webp';
-import distribution1600 from '@/assets/work/distribution-1600.webp';
 import holding800 from '@/assets/work/holding-800.webp';
 import portal800 from '@/assets/work/portal-800.webp';
-import portal1600 from '@/assets/work/portal-1600.webp';
 import rawc from '@/assets/work/rawc-800.webp';
 import rawcLong from '@/assets/work/rawc-long-800.webp';
 import sofia from '@/assets/work/sofia-800.webp';
@@ -29,67 +27,6 @@ export const defaultWhatsapp = whatsappLink(
   "Hi Ziad, I'd like to discuss a project with you.",
 );
 
-export const portalImage = { small: portal800, large: portal1600 };
-
-export type Project = {
-  id: string;
-  title: string;
-  kind: string;
-  year: string;
-  summary: string;
-  built: string[];
-  stack: string;
-  image: { small: string; large: string; alt: string };
-  link: string;
-};
-
-export const projects: Record<
-  'portal' | 'distribution',
-  Project
-> = {
-  portal: {
-    id: 'portal',
-    title: 'RAWC Rehabilitation Center Portal',
-    kind: 'Healthcare management system',
-    year: '2025',
-    summary:
-      'Students, doctors and accountants at a rehabilitation centre in the UAE work from one portal: programmes, appointments, documents and payments.',
-    built: [
-      'Role-based access for every type of user, with an audit log behind it',
-      'Appointment scheduling and enrolment across several therapy programmes',
-      'A document workflow that reads DOCX, edits it in the browser and outputs PDF',
-      'Payments by more than one method, and live updates over Socket.io',
-    ],
-    stack: 'Next.js, React, Node.js, Express, MongoDB, Socket.io',
-    image: {
-      small: portal800,
-      large: portal1600,
-      alt: 'RAWC portal dashboard showing student, doctor and accountant totals, income, and a list of departments',
-    },
-    link: 'https://rawc.vercel.app/clientportal',
-  },
-  distribution: {
-    id: 'distribution',
-    title: 'ASG Distribution',
-    kind: 'B2B distribution platform',
-    year: '2023',
-    summary:
-      'Connects suppliers, partners and customers of a security-equipment distributor.',
-    built: [
-      'REST APIs for inventory, the partner network and sales',
-      'A lucky-draw system that picks its winners automatically',
-      'JWT authentication',
-    ],
-    stack: 'Next.js, Node.js, PostgreSQL',
-    image: {
-      small: distribution800,
-      large: distribution1600,
-      alt: 'ASG Distribution home page with the headline Where Value Meets Excellence',
-    },
-    link: 'https://asgdistribution.com',
-  },
-};
-
 export type LiveSite = {
   name: string;
   what: string;
@@ -104,7 +41,7 @@ export const liveGroups: { title: string; sites: LiveSite[] }[] = [
     title: 'Healthcare',
     sites: [
       { name: 'RAWC UAE', what: 'Rehabilitation center', url: 'https://rawc.ae', thumb: rawc, long: rawcLong },
-      { name: 'RAWC Portal', what: 'Rehabilitation center portal', url: 'https://rawc.vercel.app/clientportal', thumb: portal800 },
+      { name: 'RAWC Portal', what: 'Portal for students, doctors and accountants', url: 'https://rawc.vercel.app/clientportal', thumb: portal800 },
       { name: 'BritMed Healthcare', what: 'UK healthcare platform', url: 'https://britmedhealthcare.co.uk' },
     ],
   },
@@ -113,7 +50,7 @@ export const liveGroups: { title: string; sites: LiveSite[] }[] = [
     sites: [
       { name: 'Arab Security', what: 'Security solutions, on its own CMS', url: 'https://arab-security.com', thumb: arabsec800 },
       { name: 'ASG Holding Company', what: 'Corporate group', url: 'https://www.asg.com.eg/', thumb: holding800 },
-      { name: 'ASG Distribution', what: 'Distribution platform', url: 'https://asgdistribution.com', thumb: distribution800 },
+      { name: 'ASG Distribution', what: 'Security equipment distributor', url: 'https://asgdistribution.com', thumb: distribution800 },
       { name: 'Advan Sec', what: 'Access control and road security', url: 'https://advan-sec.com', thumb: advan, long: advanLong },
       { name: 'Arab Security Gulf', what: 'Gulf operations', url: 'https://arabsecuritygulf.com' },
     ],

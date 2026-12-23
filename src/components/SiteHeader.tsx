@@ -4,7 +4,6 @@ import { defaultWhatsapp } from '@/data/site';
 
 const links = [
   ['Latest', '#latest'],
-  ['Systems', '#projects'],
   ['Earlier sites', '#live'],
   ['Plugins', '#plugins'],
   ['Experience', '#experience'],
