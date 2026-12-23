@@ -402,6 +402,51 @@
     outline-color: var(--gold);
   }
 
+  /* Latest sites */
+  .film {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    background: #2a2a34;
+  }
+  .film img,
+  .film video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .film video {
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .film video[data-started] {
+    opacity: 1;
+  }
+  .film-toggle {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    display: grid;
+    width: 3rem;
+    height: 3rem;
+    place-items: center;
+    background: var(--gold);
+    color: var(--ink);
+  }
+  .film-toggle:hover {
+    background: var(--ink);
+    color: var(--gold);
+  }
+  .film-toggle:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: -6px;
+  }
+  .film-toggle:hover:focus-visible {
+    outline-color: var(--gold);
+  }
+
   .pipe {
     display: grid;
     gap: 0.5rem;

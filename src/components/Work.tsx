@@ -46,7 +46,7 @@ const Facts = ({ project }: { project: Project }) => (
 const Work = () => (
   <section id="projects" className="section bg-white">
     <div className="wrap">
-      <h2 className="display section-title max-w-[12ch]">Five systems I’ve built</h2>
+      <h2 className="display section-title max-w-[13ch]">Three systems I’ve built</h2>
 
       <article className="mt-14 grid items-end gap-8 lg:grid-cols-[1.9fr_1fr] lg:gap-14">
         <div className="cut bg-gold pl-5 pt-8 sm:pl-12 sm:pt-16">
@@ -54,15 +54,6 @@ const Work = () => (
         </div>
         <Facts project={projects.portal} />
       </article>
-
-      <div className="mt-24 grid gap-x-10 gap-y-20 md:grid-cols-2 lg:mt-32">
-        {[projects.arabsec, projects.holding].map((project) => (
-          <article key={project.id} className="flex flex-col gap-7">
-            <Shot project={project} sizes="(min-width: 768px) 45vw, 92vw" />
-            <Facts project={project} />
-          </article>
-        ))}
-      </div>
 
       <article className="mt-24 grid items-center gap-8 lg:mt-32 lg:grid-cols-[1fr_1.5fr] lg:gap-14">
         <div className="order-last lg:order-first">

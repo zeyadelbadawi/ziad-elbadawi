@@ -3,8 +3,9 @@ import Logo from './Logo';
 import { defaultWhatsapp } from '@/data/site';
 
 const links = [
-  ['Work', '#projects'],
-  ['Live sites', '#live'],
+  ['Latest', '#latest'],
+  ['Systems', '#projects'],
+  ['Earlier sites', '#live'],
   ['Plugins', '#plugins'],
   ['Experience', '#experience'],
   ['Contact', '#contact'],

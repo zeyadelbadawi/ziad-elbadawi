@@ -1,11 +1,9 @@
 import advan from '@/assets/work/advan-800.webp';
 import advanLong from '@/assets/work/advan-long-800.webp';
 import arabsec800 from '@/assets/work/arabsec-800.webp';
-import arabsec1600 from '@/assets/work/arabsec-1600.webp';
 import distribution800 from '@/assets/work/distribution-800.webp';
 import distribution1600 from '@/assets/work/distribution-1600.webp';
 import holding800 from '@/assets/work/holding-800.webp';
-import holding1600 from '@/assets/work/holding-1600.webp';
 import portal800 from '@/assets/work/portal-800.webp';
 import portal1600 from '@/assets/work/portal-1600.webp';
 import rawc from '@/assets/work/rawc-800.webp';
@@ -46,7 +44,7 @@ export type Project = {
 };
 
 export const projects: Record<
-  'portal' | 'arabsec' | 'holding' | 'distribution',
+  'portal' | 'distribution',
   Project
 > = {
   portal: {
@@ -69,38 +67,6 @@ export const projects: Record<
       alt: 'RAWC portal dashboard showing student, doctor and accountant totals, income, and a list of departments',
     },
     link: 'https://rawc.vercel.app/clientportal',
-  },
-  arabsec: {
-    id: 'arabsec',
-    title: 'Arab Security Group',
-    kind: 'Corporate site with its own CMS',
-    year: '2025/2026',
-    summary:
-      'The main website for a group that installs surveillance, access control and smart-city systems across the Middle East. It runs on a CMS built for it.',
-    built: [],
-    stack: 'React, Vite, Node.js, custom CMS',
-    image: {
-      small: arabsec800,
-      large: arabsec1600,
-      alt: 'Arab Security Group home page with the headline The Integrated Intelligence Behind Tomorrow’s Smart Cities',
-    },
-    link: 'https://arab-security.com',
-  },
-  holding: {
-    id: 'holding',
-    title: 'ASG Holding Company',
-    kind: 'Group site',
-    year: '2026',
-    summary:
-      'Introduces the holding company: its business units, its subsidiaries and the projects they deliver, with motion carrying the story.',
-    built: [],
-    stack: 'React, Vite, animation',
-    image: {
-      small: holding800,
-      large: holding1600,
-      alt: 'ASG Holding featured project page for the Egypt radar smart system',
-    },
-    link: 'https://www.asg.com.eg/',
   },
   distribution: {
     id: 'distribution',
@@ -133,18 +99,38 @@ export type LiveSite = {
   long?: string;
 };
 
-export const liveSites: LiveSite[] = [
-  { name: 'Dr Sofia Mora', what: 'Skincare and self-care store', url: 'https://drsofiamora.com', thumb: sofia, long: sofiaLong },
-  { name: 'RAWC UAE', what: 'Rehabilitation center', url: 'https://rawc.ae', thumb: rawc, long: rawcLong },
-  { name: 'RAWC Portal', what: 'Rehabilitation center portal', url: 'https://rawc.vercel.app/clientportal', thumb: portal800 },
-  { name: 'Arab Security', what: 'Security solutions', url: 'https://arab-security.com', thumb: arabsec800 },
-  { name: 'ASG Holding Company', what: 'Corporate group', url: 'https://www.asg.com.eg/', thumb: holding800 },
-  { name: 'ASG Distribution', what: 'Distribution platform', url: 'https://asgdistribution.com', thumb: distribution800 },
-  { name: 'Sure Education', what: 'Education platform', url: 'https://sure-education.com', thumb: sureedu },
-  { name: 'Sure Business Solutions', what: 'Business services', url: 'https://sure-bs.com', thumb: surebs },
-  { name: 'Advan Sec', what: 'Access control and road security', url: 'https://advan-sec.com', thumb: advan, long: advanLong },
-  { name: 'BritMed Healthcare', what: 'UK healthcare platform', url: 'https://britmedhealthcare.co.uk' },
-  { name: 'Arab Security Gulf', what: 'Gulf operations', url: 'https://arabsecuritygulf.com' },
+export const liveGroups: { title: string; sites: LiveSite[] }[] = [
+  {
+    title: 'Healthcare',
+    sites: [
+      { name: 'RAWC UAE', what: 'Rehabilitation center', url: 'https://rawc.ae', thumb: rawc, long: rawcLong },
+      { name: 'RAWC Portal', what: 'Rehabilitation center portal', url: 'https://rawc.vercel.app/clientportal', thumb: portal800 },
+      { name: 'BritMed Healthcare', what: 'UK healthcare platform', url: 'https://britmedhealthcare.co.uk' },
+    ],
+  },
+  {
+    title: 'Security',
+    sites: [
+      { name: 'Arab Security', what: 'Security solutions, on its own CMS', url: 'https://arab-security.com', thumb: arabsec800 },
+      { name: 'ASG Holding Company', what: 'Corporate group', url: 'https://www.asg.com.eg/', thumb: holding800 },
+      { name: 'ASG Distribution', what: 'Distribution platform', url: 'https://asgdistribution.com', thumb: distribution800 },
+      { name: 'Advan Sec', what: 'Access control and road security', url: 'https://advan-sec.com', thumb: advan, long: advanLong },
+      { name: 'Arab Security Gulf', what: 'Gulf operations', url: 'https://arabsecuritygulf.com' },
+    ],
+  },
+  {
+    title: 'Stores',
+    sites: [
+      { name: 'Dr Sofia Mora', what: 'Skincare and self-care store', url: 'https://drsofiamora.com', thumb: sofia, long: sofiaLong },
+    ],
+  },
+  {
+    title: 'Education and business',
+    sites: [
+      { name: 'Sure Education', what: 'Education platform', url: 'https://sure-education.com', thumb: sureedu },
+      { name: 'Sure Business Solutions', what: 'Business services', url: 'https://sure-bs.com', thumb: surebs },
+    ],
+  },
 ];
 
 export const roles = [
@@ -191,6 +177,7 @@ export const degrees = [
 
 export const skills: [string, string][] = [
   ['Interfaces', 'React, Next.js, Tailwind CSS, HTML, CSS, SCSS'],
+  ['3D and motion', 'Three.js, React Three Fiber, GSAP, Lenis'],
   ['Servers', 'Node.js, Express, NestJS, PHP'],
   ['Databases', 'PostgreSQL, MongoDB, MySQL, Oracle'],
   ['Real time', 'WebSockets, Socket.io, Redis, Bull queues'],

@@ -15,7 +15,8 @@ pnpm run lint
 
 ## Where things are
 
-- `src/data/site.ts`: projects, live sites, roles, degrees, skills and contact details. Most content edits happen here.
+- `src/data/latest.ts`: the newest sites, with their recordings from `src/assets/work/film/`.
+- `src/data/site.ts`: systems, earlier sites by category, roles, degrees, skills and contact details.
 - `src/components/`: one file per page section. The plugin demos are in `src/components/demos/`.
 - `src/index.css`: colours, type and component styles.
 - `src/assets/work/`: site screenshots as WebP, 800 and 1600 px wide.
