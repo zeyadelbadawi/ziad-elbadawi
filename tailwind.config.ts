@@ -21,7 +21,15 @@ export default {
       },
     },
     extend: {
+      fontFamily: {
+        sans: ['Archivo', 'Archivo Fallback', 'Arial', 'sans-serif'],
+      },
       colors: {
+        gold: 'var(--gold)',
+        ink: 'rgb(22 22 29 / <alpha-value>)',
+        fog: 'var(--fog)',
+        mute: 'var(--mute)',
+        alarm: 'var(--alarm)',
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',
         ring: 'hsl(var(--ring))',
