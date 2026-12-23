@@ -1,5 +1,6 @@
 import SiteHeader from '@/components/SiteHeader';
 import Hero from '@/components/Hero';
+import Latest from '@/components/Latest';
 import Work from '@/components/Work';
 import LiveSites from '@/components/LiveSites';
 import Plugins from '@/components/Plugins';
@@ -12,6 +13,7 @@ const Index = () => (
     <SiteHeader />
     <main id="main">
       <Hero />
+      <Latest />
       <Work />
       <LiveSites />
       <Plugins />

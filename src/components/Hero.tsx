@@ -13,8 +13,8 @@ const Hero = () => (
           centre’s portal I built, taken apart.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <a href="#projects" className="btn btn-ink">
-            See the work
+          <a href="#latest" className="btn btn-ink">
+            See the latest sites
           </a>
           <a href={defaultWhatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-line">
             Message me on WhatsApp
