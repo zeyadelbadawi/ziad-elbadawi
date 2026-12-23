@@ -6,7 +6,7 @@ import { viteSourceLocator } from '@metagptx/vite-plugin-source-locator';
 import { atoms } from '@metagptx/web-sdk/plugins';
 import { vitePrerenderPlugin } from 'vite-prerender-plugin';
 import Sitemap from 'vite-plugin-sitemap';
-import { getBlogRoutes } from './prerender/blog-routes.js';
+import { getBlogRoutes, hasBlogContent } from './prerender/blog-routes.js';
 import { getSitemapLastmod } from './prerender/blog-sitemap.js';
 
 function escapeHtmlAttr(str: string): string {
@@ -18,11 +18,13 @@ function escapeHtmlAttr(str: string): string {
     .replace(/'/g, '&#39;');
 }
 
-process.env.VITE_APP_TITLE ??= process.env.OVERVIEW_TITLE ?? 'Ziad El Badawi - Full Stack Developer';
-process.env.VITE_APP_DESCRIPTION ??= process.env.OVERVIEW_DESCRIPTION ?? 'Full stack architecture for enterprise platforms, healthcare portals, distribution networks, and security infrastructure. From database design to deployment — production-grade, every time.';
+process.env.VITE_APP_TITLE ??= process.env.OVERVIEW_TITLE ?? 'Ziad Elbadawi, Full-Stack Developer';
+process.env.VITE_APP_DESCRIPTION ??= process.env.OVERVIEW_DESCRIPTION ?? 'Full-stack developer in Egypt. I build web platforms, online stores and WordPress plugins end to end, from the database to the server they run on. See the live work.';
 process.env.VITE_APP_TITLE = escapeHtmlAttr(process.env.VITE_APP_TITLE);
 process.env.VITE_APP_DESCRIPTION = escapeHtmlAttr(process.env.VITE_APP_DESCRIPTION);
-process.env.VITE_APP_LOGO_URL ??= process.env.OVERVIEW_LOGO_URL ?? '/assets/logo.png';
+// Canonical address, used for social cards, the sitemap and structured data.
+process.env.VITE_SITE_URL = (process.env.VITE_SITE_URL ?? 'https://ziad-elbadawi.vercel.app').replace(/\/+$/, '');
+process.env.VITE_APP_LOGO_URL ??= process.env.OVERVIEW_LOGO_URL ?? '/favicon.svg';
 function ensureBuildOutDir() {
   let outDir = path.resolve(__dirname, 'dist');
 
@@ -39,29 +41,33 @@ function ensureBuildOutDir() {
 
 // https://vitejs.dev/config/
 export default defineConfig(({ command }) => {
-  const blogPrerenderRoutes = command === 'build' ? getBlogRoutes() : [];
+  const blogPrerenderRoutes = command === 'build' && hasBlogContent() ? getBlogRoutes() : [];
 
   return {
     plugins: [
-      viteSourceLocator({
-        prefix: 'mgx', // Prefix used to identify source locations; do not change.
-      }),
+      // Atoms editor tooling: only useful while editing, so it stays out of production.
+      ...(command === 'serve'
+        ? [
+            viteSourceLocator({
+              prefix: 'mgx', // Prefix used to identify source locations; do not change.
+            }),
+            atoms(),
+          ]
+        : []),
       react(),
-      atoms(),
       ensureBuildOutDir(),
       Sitemap({
-        hostname: 'https://atoms.template.com',
+        hostname: process.env.VITE_SITE_URL,
         lastmod: getSitemapLastmod(),
         readable: true,
         generateRobotsTxt: true,
+        exclude: ['/404'],
       }),
-      ...(blogPrerenderRoutes.length > 0
-        ? vitePrerenderPlugin({
-            renderTarget: '#root',
-            prerenderScript: path.resolve(__dirname, 'prerender/blog.js'),
-            additionalPrerenderRoutes: blogPrerenderRoutes,
-          })
-        : []),
+      vitePrerenderPlugin({
+        renderTarget: '#root',
+        prerenderScript: path.resolve(__dirname, 'prerender/pages.js'),
+        additionalPrerenderRoutes: blogPrerenderRoutes,
+      }),
     ],
     resolve: {
       alias: {
@@ -80,55 +86,17 @@ export default defineConfig(({ command }) => {
       watch: { usePolling: true, interval: 600 },
     },
     build: {
+      assetsDir: 'static',
       rollupOptions: {
         output: {
-          manualChunks: {
-            // Vendor chunks
-            'react-vendor': ['react', 'react-dom'],
-            'router-vendor': ['react-router-dom'],
-            'ui-vendor': [
-              '@radix-ui/react-accordion',
-              '@radix-ui/react-alert-dialog',
-              '@radix-ui/react-aspect-ratio',
-              '@radix-ui/react-avatar',
-              '@radix-ui/react-checkbox',
-              '@radix-ui/react-collapsible',
-              '@radix-ui/react-context-menu',
-              '@radix-ui/react-dialog',
-              '@radix-ui/react-dropdown-menu',
-              '@radix-ui/react-hover-card',
-              '@radix-ui/react-label',
-              '@radix-ui/react-menubar',
-              '@radix-ui/react-navigation-menu',
-              '@radix-ui/react-popover',
-              '@radix-ui/react-progress',
-              '@radix-ui/react-radio-group',
-              '@radix-ui/react-scroll-area',
-              '@radix-ui/react-select',
-              '@radix-ui/react-separator',
-              '@radix-ui/react-slider',
-              '@radix-ui/react-slot',
-              '@radix-ui/react-switch',
-              '@radix-ui/react-tabs',
-              '@radix-ui/react-toast',
-              '@radix-ui/react-toggle',
-              '@radix-ui/react-toggle-group',
-              '@radix-ui/react-tooltip',
-            ],
-            'form-vendor': ['react-hook-form', '@hookform/resolvers', 'zod'],
-            'utils-vendor': [
-              'axios',
-              'clsx',
-              'tailwind-merge',
-              'class-variance-authority',
-              'date-fns',
-              'lucide-react',
-            ],
-            'query-vendor': ['@tanstack/react-query'],
-          },
+          // Only React is shared. Keeping the prerender script out of the entry
+          // chunk stops react-dom/server from being shipped to visitors.
+          manualChunks: (id: string) =>
+            /node_modules\/(react|react-dom|scheduler)\//.test(id) && !id.includes('server')
+              ? 'react'
+              : undefined,
         },
       },
-      chunkSizeWarningLimit: 1000,
     },
   };
 });

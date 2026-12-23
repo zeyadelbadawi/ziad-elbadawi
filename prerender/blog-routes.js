@@ -1,6 +1,10 @@
 import path from 'node:path';
 import { seoContentDir, normalizeRouteFromMarkdown, collectMarkdownFiles } from './utils.js';
 
+export function hasBlogContent() {
+  return collectMarkdownFiles(seoContentDir).length > 0;
+}
+
 export function getBlogRoutes() {
   const routes = new Set(['/blog/']);
 

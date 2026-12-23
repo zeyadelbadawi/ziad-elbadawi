@@ -1,139 +1,105 @@
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
-import { Mail, Phone, Linkedin, Github, MessageCircle, Send } from "lucide-react";
+import { useState } from 'react';
+import { contact, whatsappLink } from '@/data/site';
+
+const needs = [
+  ['A business website', 'a business website'],
+  ['An online store', 'an online store'],
+  ['A custom system', 'a custom system'],
+  ['A WordPress plugin', 'a WordPress plugin'],
+  ['A full-time hire', 'a full-time role'],
+];
 
 const Contact = () => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const [need, setNeed] = useState(needs[0][1]);
+  const [details, setDetails] = useState('');
+  const [copied, setCopied] = useState(false);
+
+  const message = `Hi Ziad, I'd like to talk to you about ${need}.${details.trim() ? `\n\n${details.trim()}` : ''}`;
+  const mailto = `mailto:${contact.email}?subject=${encodeURIComponent(`About ${need}`)}&body=${encodeURIComponent(message)}`;
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(contact.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      // Clipboard blocked: fall back to opening the mail app.
+      window.location.href = `mailto:${contact.email}`;
+    }
+  };
 
   return (
-    <section
-      id="contact"
-      className="py-24 md:py-32 relative overflow-hidden"
-      ref={ref}
-      style={{
-        background: "linear-gradient(135deg, #1a1a2e 0%, #16213e 100%)",
-      }}
-    >
-      {/* Decorative */}
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 rounded-full opacity-5" style={{ background: "radial-gradient(circle, #D4A017, transparent)" }} />
-        <div className="absolute bottom-0 left-0 w-72 h-72 rounded-full opacity-5" style={{ background: "radial-gradient(circle, #F5A623, transparent)" }} />
-      </div>
-
-      <div className="max-w-7xl mx-auto px-6 relative z-10">
-        {/* Section Header */}
-        <motion.div
-          className="mb-16 text-center"
-          initial={{ opacity: 0, y: 40 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7 }}
-        >
-          <span className="text-xs font-semibold tracking-[0.3em] uppercase text-[#D4A017] mb-4 block" style={{ fontFamily: "Inter, sans-serif" }}>
-            Get In Touch
-          </span>
-          <h2 className="text-3xl md:text-5xl font-bold text-white">
-            Let's build something{" "}
-            <span className="gold-gradient-text">together.</span>
-          </h2>
-          <p className="text-base text-white/50 mt-4 max-w-xl mx-auto" style={{ fontFamily: "Inter, sans-serif" }}>
-            Have a project in mind or looking for a developer who builds real production systems? Let's talk.
+    <section id="contact" className="section bg-gold text-ink">
+      <div className="wrap grid gap-14 lg:grid-cols-[1fr_1fr] lg:gap-20">
+        <div className="flex flex-col">
+          <h2 className="display section-title">Tell me what you need built</h2>
+          <p className="mt-6 max-w-[38ch] text-xl leading-snug">
+            I’m available for new projects and usually reply on WhatsApp within hours.
           </p>
-        </motion.div>
-
-        {/* WhatsApp Primary CTA */}
-        <motion.div
-          className="mb-12"
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.2 }}
-        >
-          <a
-            href="https://wa.me/201069942554?text=Hi%20Ziad%2C%20I%27d%20like%20to%20discuss%20a%20project%20with%20you."
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group flex items-center gap-5 p-6 rounded-2xl bg-white/5 border border-[#D4A017]/30 hover:border-[#D4A017]/60 transition-all max-w-lg mx-auto hover:shadow-lg hover:shadow-[#D4A017]/10"
-          >
-            <div className="w-14 h-14 rounded-xl bg-[#D4A017]/15 flex items-center justify-center flex-shrink-0 group-hover:bg-[#D4A017]/25 transition-colors">
-              <MessageCircle className="w-7 h-7 text-[#D4A017]" />
+          <dl className="contact-list mt-10 lg:mt-auto">
+            <div>
+              <dt>Email</dt>
+              <dd>
+                <a href={`mailto:${contact.email}`} className="link-bar mr-3 break-all">{contact.email}</a>
+                <button type="button" onClick={copyEmail} className="py-1 underline underline-offset-4 hover:no-underline">
+                  <span aria-live="polite">{copied ? 'Copied' : 'Copy'}</span>
+                </button>
+              </dd>
             </div>
-            <div className="flex-1">
-              <p className="text-white font-semibold text-lg mb-1" style={{ fontFamily: "Inter, sans-serif" }}>
-                WhatsApp
-              </p>
-              <p className="text-white/50 text-sm" style={{ fontFamily: "Inter, sans-serif" }}>
-                +20 106 994 2554 · Usually replies within hours
-              </p>
+            <div>
+              <dt>Phone</dt>
+              <dd><a href={`tel:${contact.phone}`} className="link-bar">{contact.phoneLabel}</a></dd>
             </div>
-            <Send size={18} className="text-[#D4A017] group-hover:translate-x-1 transition-transform" />
-          </a>
-        </motion.div>
+            <div>
+              <dt>LinkedIn</dt>
+              <dd><a href={contact.linkedin} target="_blank" rel="noopener noreferrer" className="link-bar">zeyad-elbadawi</a></dd>
+            </div>
+            <div>
+              <dt>GitHub</dt>
+              <dd><a href={contact.github} target="_blank" rel="noopener noreferrer" className="link-bar">zeyadelbadawi</a></dd>
+            </div>
+          </dl>
+        </div>
 
-        {/* Contact Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
-          <motion.a
-            href="mailto:zeyadelbadawi.ze@gmail.com"
-            className="p-5 rounded-xl bg-white/5 border border-white/10 hover:border-[#D4A017]/50 transition-all group text-center"
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.5, delay: 0.3 }}
-            whileHover={{ y: -3 }}
-          >
-            <Mail className="w-6 h-6 text-[#D4A017] mx-auto mb-3" />
-            <p className="text-xs text-white/40 mb-1" style={{ fontFamily: "Inter, sans-serif" }}>Email</p>
-            <p className="text-sm text-white font-medium" style={{ fontFamily: "Inter, sans-serif" }}>
-              zeyadelbadawi.ze@gmail.com
-            </p>
-          </motion.a>
-
-          <motion.a
-            href="tel:+201069942554"
-            className="p-5 rounded-xl bg-white/5 border border-white/10 hover:border-[#D4A017]/50 transition-all group text-center"
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.5, delay: 0.4 }}
-            whileHover={{ y: -3 }}
-          >
-            <Phone className="w-6 h-6 text-[#D4A017] mx-auto mb-3" />
-            <p className="text-xs text-white/40 mb-1" style={{ fontFamily: "Inter, sans-serif" }}>Phone</p>
-            <p className="text-sm text-white font-medium" style={{ fontFamily: "Inter, sans-serif" }}>
-              +20 106 994 2554
-            </p>
-          </motion.a>
-
-          <motion.a
-            href="https://www.linkedin.com/in/zeyad-elbadawi"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="p-5 rounded-xl bg-white/5 border border-white/10 hover:border-[#D4A017]/50 transition-all group text-center"
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.5, delay: 0.5 }}
-            whileHover={{ y: -3 }}
-          >
-            <Linkedin className="w-6 h-6 text-[#D4A017] mx-auto mb-3" />
-            <p className="text-xs text-white/40 mb-1" style={{ fontFamily: "Inter, sans-serif" }}>LinkedIn</p>
-            <p className="text-sm text-white font-medium" style={{ fontFamily: "Inter, sans-serif" }}>
-              zeyad-elbadawi
-            </p>
-          </motion.a>
-
-          <motion.a
-            href="https://github.com/zeyadelbadawi"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="p-5 rounded-xl bg-white/5 border border-white/10 hover:border-[#D4A017]/50 transition-all group text-center"
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.5, delay: 0.6 }}
-            whileHover={{ y: -3 }}
-          >
-            <Github className="w-6 h-6 text-[#D4A017] mx-auto mb-3" />
-            <p className="text-xs text-white/40 mb-1" style={{ fontFamily: "Inter, sans-serif" }}>GitHub</p>
-            <p className="text-sm text-white font-medium" style={{ fontFamily: "Inter, sans-serif" }}>
-              zeyadelbadawi
-            </p>
-          </motion.a>
+        <div className="cut bg-white p-6 sm:p-10">
+          <fieldset>
+            <legend className="text-lg font-bold">I need</legend>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {needs.map(([label, value]) => (
+                <label key={value} className="choice">
+                  <input
+                    type="radio"
+                    name="need"
+                    value={value}
+                    checked={need === value}
+                    onChange={() => setNeed(value)}
+                  />
+                  <span>{label}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+          <label htmlFor="details" className="mt-8 block text-lg font-bold">
+            Anything I should know
+          </label>
+          <textarea
+            id="details"
+            rows={5}
+            maxLength={1000}
+            className="field mt-3"
+            placeholder="What it’s for, when you need it, links to anything that exists already"
+            value={details}
+            onChange={(e) => setDetails(e.target.value)}
+          />
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a href={whatsappLink(message)} target="_blank" rel="noopener noreferrer" className="btn btn-ink">
+              Send on WhatsApp
+            </a>
+            <a href={mailto} className="btn btn-line">
+              Send by email
+            </a>
+          </div>
+          <p className="mt-4 text-mute">Opens your own app with the message written. Nothing is stored here.</p>
         </div>
       </div>
     </section>
