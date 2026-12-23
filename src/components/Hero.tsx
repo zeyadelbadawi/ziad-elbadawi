@@ -1,4 +1,4 @@
-import SystemStack from './SystemStack';
+import HouseWalk from './HouseWalk';
 import { defaultWhatsapp } from '@/data/site';
 
 const Hero = () => (
@@ -6,11 +6,11 @@ const Hero = () => (
     <div className="wrap hero-grid">
       <div className="hero-copy">
         <h1 className="display">
-          I build the systems businesses run&nbsp;on.
+          I build sites you can walk&nbsp;through.
         </h1>
         <p className="mt-7 max-w-[34ch] text-xl leading-snug">
-          Full-stack developer, from the database to the server it runs on. This is a rehabilitation
-          centre’s portal I built, taken apart.
+          Full-stack developer, from the database to the server it runs on. This is One Place, a store
+          in Egypt where every room sells what is in it.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <a href="#latest" className="btn btn-ink">
@@ -21,7 +21,7 @@ const Hero = () => (
           </a>
         </div>
       </div>
-      <SystemStack />
+      <HouseWalk />
     </div>
   </section>
 );

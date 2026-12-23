@@ -16,10 +16,11 @@ pnpm run lint
 ## Where things are
 
 - `src/data/latest.ts`: the newest sites, with their recordings from `src/assets/work/film/`.
-- `src/data/site.ts`: systems, earlier sites by category, roles, degrees, skills and contact details.
+- `src/data/site.ts`: earlier sites by category, roles, degrees, skills and contact details.
 - `src/components/`: one file per page section. The plugin demos are in `src/components/demos/`.
 - `src/index.css`: colours, type and component styles.
-- `src/assets/work/`: site screenshots as WebP, 800 and 1600 px wide.
+- `src/assets/work/`: site screenshots as WebP, 800 px wide.
+- `src/assets/rooms/`: the One Place rooms in the hero.
 - `prerender/pages.js`: renders the home page to HTML at build time, with its canonical URL and structured data.
 - `vercel.json`: cache and security headers.
 
